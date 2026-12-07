@@ -16,8 +16,8 @@ Full brand book: the "Stella Serene" design system artifact (https://claude.ai/a
 
 Tabs come from the `COLLECTIONS` list in `index.html`, in that order:
 
-1. `selected`: Selected work (always first; built from photos marked `selected: true`)
-2. `portrait-lifestyle`: Portrait & Lifestyle
+1. `portrait-lifestyle`: Portrait & Lifestyle (first tab, opens by default)
+2. `selected`: Selected work (built from photos with a `selected` rank)
 3. `fashion-brand`: Fashion & Brand
 4. `architecture`: Architecture
 5. `landscape-travel`: Landscape & Travel
@@ -39,11 +39,12 @@ To add a collection, add an entry to `COLLECTIONS` (id in kebab-case), a matchin
    Also move the original into the matching subfolder of Desktop/Stella (`<collection-id>/`, or `not-on-site/`), keeping its original filename. A loose file whose name (ignoring extension and a trailing " 2") matches a photo already sorted is a duplicate: compare resolution, and if it is no larger, move it to `duplicates/`.
 2. **Size.** Long edge **1800 px**, JPEG quality **82**, progressive, sRGB. **Strip all metadata** (EXIF/GPS) and apply the EXIF rotation before saving. Aim for under 500 KB each (hard limit 800 KB).
 3. **Name.** `images/<collection-id>/<collection-id>-NNN.jpg`, numbered with three digits and continuing from the last number in that folder (e.g. `fashion-brand-005.jpg`). Lower case, no spaces. Never reuse or renumber existing files.
-4. **List.** Add one line per photo to `PHOTOS` in `index.html`, in the order it should appear in its collection:
+4. **List.** Add one line per photo to `PHOTOS` in `index.html`; the list order is the display order within each collection:
    ```js
-   { file: "fashion-brand/fashion-brand-005.jpg", c: "fashion-brand", selected: false, alt: "Short plain description of the photo" },
+   { file: "fashion-brand/fashion-brand-014.jpg", c: "fashion-brand", selected: false, ar: 1.5, alt: "Short plain description of the photo" },
    ```
-   Every photo needs a real `alt` description.
+   `ar` = height ÷ width of the web copy (the masonry layout uses it). Every photo needs a real `alt` description.
+   **Order within a collection:** the 3 strongest photos first (they fill the top row, left to right). Then the rest grouped by colour: colourful groups first (warm reds/oranges, gold/yellow, green, blue), each group ordered lighter and more colourful first; then neutral and black-and-white; then dark and night shots last. Measure it: mean lightness L, colourfulness C (mean saturation × value), chroma-weighted mean hue. Dark = L < 0.26, or L < 0.30 with C < 0.15. Neutral = C < 0.12. Score = L + 1.5 × C.
 5. **Selected work.** Give **6–9** photos a rank, `selected: 1` … `selected: 9` (1 = the strongest, shown first), with at least one from each collection, favouring the strongest, most varied frames. All others are `selected: false`. If the new batch has a stronger frame, rank it in and tell Harry which one dropped out.
 6. **Hero.** The hero image is `landscape-travel/landscape-travel-001.jpg` (Venice flag at sunset). Only change it when asked. The About photo is Harry's profile photo, `images/about/harry-crisp.jpg`; it is never part of a gallery.
    Phone-app black frames: crop them off before resizing (never auto-trim dark night photos).

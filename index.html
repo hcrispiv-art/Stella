@@ -79,8 +79,9 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdro
 .tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--gold)}
 .tab:focus-visible,.ph:focus-visible,.btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .panel-intro{max-width:640px;color:var(--muted);margin:-10px 0 34px;font-style:italic}
-.grid{columns:3 300px;column-gap:18px}
-.ph{break-inside:avoid;margin:0 0 18px;display:block;width:100%;padding:0;border:0;background:#F4F2EE;cursor:zoom-in}
+.grid{display:flex;gap:18px;align-items:flex-start}
+.grid .col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:18px}
+.ph{margin:0;display:block;width:100%;padding:0;border:0;background:#F4F2EE;cursor:zoom-in}
 .ph img{width:100%;height:auto;transition:opacity .4s}
 .ph:hover img{opacity:.88}
 
@@ -303,12 +304,12 @@ const CONTACT = {
   whatsapp: ""                        // international format, digits only, e.g. "393331234567". Empty = button hidden.
 };
 
-/* Tab order = the order of this list. "selected" is always first. */
+/* Tab order = the order of this list. The first tab opens by default. */
 const COLLECTIONS = [
-  { id: "selected", label: "Selected work",
-    intro: "A short edit of favourite frames from every collection." },
   { id: "portrait-lifestyle", label: "Portrait & Lifestyle",
     intro: "People as they are: unhurried portraits at golden hour, on city streets and in the moments between." },
+  { id: "selected", label: "Selected work",
+    intro: "A short edit of favourite frames from every collection." },
   { id: "fashion-brand", label: "Fashion & Brand",
     intro: "Styling, colour and attitude, made for lookbooks, campaigns and social." },
   { id: "architecture", label: "Architecture",
@@ -321,75 +322,75 @@ const COLLECTIONS = [
     intro: "Race weekends, festivals and the energy of a crowd." }
 ];
 
-/* One line per photo. file = path inside /images. selected: false = also shows in "Selected work".
+/* One line per photo, in display order within each collection (best 3 first, then grouped by colour: light and colourful first, dark last). ar = height ÷ width. file = path inside /images. selected: false = also shows in "Selected work".
    Order within a collection = order here. */
 const PHOTOS = [
-  { file: "portrait-lifestyle/portrait-lifestyle-005.jpg", c: "portrait-lifestyle", selected: 4, alt: "Woman with windswept hair at golden hour on the Venice lagoon" },
-  { file: "portrait-lifestyle/portrait-lifestyle-006.jpg", c: "portrait-lifestyle", selected: false, alt: "Young woman smiling at sunset with the Venice skyline behind her" },
-  { file: "portrait-lifestyle/portrait-lifestyle-007.jpg", c: "portrait-lifestyle", selected: false, alt: "Woman in a beige coat and red cap beside a bicycle under a tree" },
-  { file: "portrait-lifestyle/portrait-lifestyle-008.jpg", c: "portrait-lifestyle", selected: false, alt: "Smiling woman in a floral dress in a sunlit park" },
-  { file: "portrait-lifestyle/portrait-lifestyle-009.jpg", c: "portrait-lifestyle", selected: false, alt: "Man in a tweed blazer walking toward the camera at Trocadéro, Eiffel Tower behind" },
-  { file: "portrait-lifestyle/portrait-lifestyle-010.jpg", c: "portrait-lifestyle", selected: false, alt: "Woman in a red cap on a Navigli canal bridge" },
-  { file: "portrait-lifestyle/portrait-lifestyle-022.jpg", c: "portrait-lifestyle", selected: false, alt: "Woman in a red cap and beige coat on the steps of a canal bridge, apartment blocks behind" },
-  { file: "portrait-lifestyle/portrait-lifestyle-011.jpg", c: "portrait-lifestyle", selected: false, alt: "Man lighting a cigarette at night, city lights behind him" },
-  { file: "portrait-lifestyle/portrait-lifestyle-012.jpg", c: "portrait-lifestyle", selected: false, alt: "Man in sunglasses on a waterfront wall at sunset over the lagoon" },
-  { file: "portrait-lifestyle/portrait-lifestyle-013.jpg", c: "portrait-lifestyle", selected: false, alt: "Mid-air jump beneath the Arc de Triomphe" },
-  { file: "portrait-lifestyle/portrait-lifestyle-014.jpg", c: "portrait-lifestyle", selected: false, alt: "Sepia portrait of a man in a jacket by a garden railing" },
-  { file: "portrait-lifestyle/portrait-lifestyle-015.jpg", c: "portrait-lifestyle", selected: false, alt: "Man in a cowboy hat standing on a rocky mountain overlook" },
-  { file: "portrait-lifestyle/portrait-lifestyle-016.jpg", c: "portrait-lifestyle", selected: false, alt: "Boy relaxing in sunglasses on a boat on a mountain lake" },
-  { file: "portrait-lifestyle/portrait-lifestyle-017.jpg", c: "portrait-lifestyle", selected: false, alt: "Guitarist playing an electric guitar on a red carpet in a studio" },
-  { file: "portrait-lifestyle/portrait-lifestyle-018.jpg", c: "portrait-lifestyle", selected: false, alt: "Curly-haired player lining up a shot on a blue pool table" },
-  { file: "portrait-lifestyle/portrait-lifestyle-019.jpg", c: "portrait-lifestyle", selected: false, alt: "Group of friends with cameras posing on an outdoor staircase" },
-  { file: "portrait-lifestyle/portrait-lifestyle-020.jpg", c: "portrait-lifestyle", selected: false, alt: "Silhouette of a woman against the sun on a canal bridge" },
-  { file: "portrait-lifestyle/portrait-lifestyle-021.jpg", c: "portrait-lifestyle", selected: false, alt: "Photographer taking a picture in front of a graffiti wall" },
-  { file: "fashion-brand/fashion-brand-005.jpg", c: "fashion-brand", selected: false, alt: "Man in a black leather jacket outside a luxury boutique beside a black sports car" },
-  { file: "fashion-brand/fashion-brand-006.jpg", c: "fashion-brand", selected: 6, alt: "Woman in a red cap laughing against a painted shop shutter" },
-  { file: "fashion-brand/fashion-brand-007.jpg", c: "fashion-brand", selected: false, alt: "Man in a leather jacket and jeans, arms crossed, by a bronze lion in Trafalgar Square" },
-  { file: "fashion-brand/fashion-brand-008.jpg", c: "fashion-brand", selected: false, alt: "Black-and-white portrait of a man in a blazer on the Thames at night" },
-  { file: "fashion-brand/fashion-brand-009.jpg", c: "fashion-brand", selected: false, alt: "Woman in a red cap sitting cross-legged in front of a colourful mural" },
-  { file: "fashion-brand/fashion-brand-010.jpg", c: "fashion-brand", selected: false, alt: "Man in a leather jacket leaning on a stone plinth, red London bus passing" },
-  { file: "fashion-brand/fashion-brand-011.jpg", c: "fashion-brand", selected: false, alt: "Black-and-white figure on steps with Big Ben behind" },
-  { file: "fashion-brand/fashion-brand-012.jpg", c: "fashion-brand", selected: false, alt: "Woman in a red cap and grey knit, hands to her face, against a graffiti wall" },
-  { file: "fashion-brand/fashion-brand-013.jpg", c: "fashion-brand", selected: false, alt: "Woman in a red cap by a sun mural as a car streaks past in motion blur" },
-  { file: "architecture/architecture-001.jpg", c: "architecture", selected: 5, alt: "Sagrada Família spires against a clear blue sky" },
-  { file: "architecture/architecture-002.jpg", c: "architecture", selected: false, alt: "The Louvre courtyard and glass pyramid" },
-  { file: "architecture/architecture-003.jpg", c: "architecture", selected: false, alt: "Sacré-Cœur facade with lamp posts and garden" },
-  { file: "architecture/architecture-004.jpg", c: "architecture", selected: 9, alt: "Visitors in a gilded Louvre gallery with a painted ceiling" },
-  { file: "architecture/architecture-005.jpg", c: "architecture", selected: 7, alt: "Gondolier passing under the Rialto Bridge" },
-  { file: "architecture/architecture-006.jpg", c: "architecture", selected: false, alt: "Eiffel Tower from below on a bright day" },
-  { file: "architecture/architecture-007.jpg", c: "architecture", selected: false, alt: "Narrow Venice canal lined with old houses and moored boats" },
-  { file: "architecture/architecture-008.jpg", c: "architecture", selected: false, alt: "Crowds on the steps beneath the white domes of Sacré-Cœur" },
-  { file: "architecture/architecture-009.jpg", c: "architecture", selected: false, alt: "Gilded Victoria Memorial statue in London" },
-  { file: "architecture/architecture-010.jpg", c: "architecture", selected: false, alt: "Gondolas and a lantern on the Grand Canal" },
-  { file: "architecture/architecture-011.jpg", c: "architecture", selected: false, alt: "Paris rooftops stretching to the Eiffel Tower in haze" },
-  { file: "architecture/architecture-012.jpg", c: "architecture", selected: false, alt: "Arc de Triomphe lit up at night from above" },
-  { file: "landscape-travel/landscape-travel-001.jpg", c: "landscape-travel", selected: false, alt: "Flag and crowd silhouetted at sunset on the Venice waterfront" },
-  { file: "landscape-travel/landscape-travel-002.jpg", c: "landscape-travel", selected: 2, alt: "Bison grazing in a golden meadow beneath a snow-capped peak" },
-  { file: "landscape-travel/landscape-travel-003.jpg", c: "landscape-travel", selected: false, alt: "Sunset over the Venice lagoon with a boat crossing" },
-  { file: "landscape-travel/landscape-travel-004.jpg", c: "landscape-travel", selected: false, alt: "Green mountain ridges under bright clouds" },
-  { file: "landscape-travel/landscape-travel-005.jpg", c: "landscape-travel", selected: false, alt: "Monaco harbour with yachts below the palace" },
-  { file: "landscape-travel/landscape-travel-006.jpg", c: "landscape-travel", selected: false, alt: "Pebble beach and seafront promenade in Nice" },
-  { file: "landscape-travel/landscape-travel-007.jpg", c: "landscape-travel", selected: false, alt: "Clouds rolling over forested mountains" },
-  { file: "landscape-travel/landscape-travel-008.jpg", c: "landscape-travel", selected: false, alt: "Silhouettes on the shore at dusk, Venice skyline across the water" },
-  { file: "landscape-travel/landscape-travel-009.jpg", c: "landscape-travel", selected: false, alt: "Autumn avenue of plane trees in a London park" },
-  { file: "landscape-travel/landscape-travel-010.jpg", c: "landscape-travel", selected: false, alt: "Lone figure on a breakwater at night, harbour lights beyond" },
-  { file: "street-night/street-night-001.jpg", c: "street-night", selected: 3, alt: "Neon signs and traffic on a busy honky-tonk street at night" },
-  { file: "street-night/street-night-002.jpg", c: "street-night", selected: 8, alt: "Pigeons scattering around a figure on a sunlit canal bridge" },
-  { file: "street-night/street-night-003.jpg", c: "street-night", selected: false, alt: "Bars and neon signs on a downtown street at night" },
-  { file: "street-night/street-night-004.jpg", c: "street-night", selected: false, alt: "Glowing neon signs and a street lamp at night" },
-  { file: "street-night/street-night-005.jpg", c: "street-night", selected: false, alt: "Man outside a lantern-lit pub at night" },
-  { file: "street-night/street-night-006.jpg", c: "street-night", selected: false, alt: "Artists at their easels in Montmartre" },
-  { file: "street-night/street-night-007.jpg", c: "street-night", selected: false, alt: "Neon guitar sign on a brick building at night" },
-  { file: "street-night/street-night-008.jpg", c: "street-night", selected: false, alt: "Woman with arms out as pigeons take flight on a canal bridge" },
-  { file: "street-night/street-night-009.jpg", c: "street-night", selected: false, alt: "Paris street through a fisheye lens" },
-  { file: "street-night/street-night-010.jpg", c: "street-night", selected: false, alt: "Hand reaching toward a graffiti skull mural" },
-  { file: "street-night/street-night-011.jpg", c: "street-night", selected: false, alt: "Shadow of hands making a heart over a printed page" },
-  { file: "street-night/street-night-012.jpg", c: "street-night", selected: false, alt: "Mosaic sculpture dusted with snow" },
-  { file: "events-motorsport/events-motorsport-001.jpg", c: "events-motorsport", selected: 1, alt: "Champagne spray and flags over a Formula 1 podium" },
-  { file: "events-motorsport/events-motorsport-002.jpg", c: "events-motorsport", selected: false, alt: "Ferrari Formula 1 car passing the grandstand at Monza" },
-  { file: "events-motorsport/events-motorsport-003.jpg", c: "events-motorsport", selected: false, alt: "Vintage red Ferrari in front of a grand villa" },
-  { file: "events-motorsport/events-motorsport-004.jpg", c: "events-motorsport", selected: false, alt: "Crowds and fairground rides at Oktoberfest" },
-  { file: "events-motorsport/events-motorsport-005.jpg", c: "events-motorsport", selected: false, alt: "Fairground ride and beer-tent crowds at Oktoberfest" }
+  { file: "portrait-lifestyle/portrait-lifestyle-005.jpg", c: "portrait-lifestyle", selected: 3, ar: 1.333, alt: "Woman with windswept hair at golden hour on the Venice lagoon" },
+  { file: "portrait-lifestyle/portrait-lifestyle-008.jpg", c: "portrait-lifestyle", selected: false, ar: 0.717, alt: "Smiling woman in a floral dress in a sunlit park" },
+  { file: "portrait-lifestyle/portrait-lifestyle-006.jpg", c: "portrait-lifestyle", selected: false, ar: 1.333, alt: "Young woman smiling at sunset with the Venice skyline behind her" },
+  { file: "portrait-lifestyle/portrait-lifestyle-015.jpg", c: "portrait-lifestyle", selected: false, ar: 1.333, alt: "Man in a cowboy hat standing on a rocky mountain overlook" },
+  { file: "portrait-lifestyle/portrait-lifestyle-018.jpg", c: "portrait-lifestyle", selected: false, ar: 0.667, alt: "Curly-haired player lining up a shot on a blue pool table" },
+  { file: "portrait-lifestyle/portrait-lifestyle-012.jpg", c: "portrait-lifestyle", selected: false, ar: 1.333, alt: "Man in sunglasses on a waterfront wall at sunset over the lagoon" },
+  { file: "portrait-lifestyle/portrait-lifestyle-016.jpg", c: "portrait-lifestyle", selected: false, ar: 0.75, alt: "Boy relaxing in sunglasses on a boat on a mountain lake" },
+  { file: "portrait-lifestyle/portrait-lifestyle-009.jpg", c: "portrait-lifestyle", selected: false, ar: 1.308, alt: "Man in a tweed blazer walking toward the camera at Trocadéro, Eiffel Tower behind" },
+  { file: "portrait-lifestyle/portrait-lifestyle-014.jpg", c: "portrait-lifestyle", selected: false, ar: 1.25, alt: "Sepia portrait of a man in a jacket by a garden railing" },
+  { file: "portrait-lifestyle/portrait-lifestyle-017.jpg", c: "portrait-lifestyle", selected: false, ar: 1.394, alt: "Guitarist playing an electric guitar on a red carpet in a studio" },
+  { file: "portrait-lifestyle/portrait-lifestyle-013.jpg", c: "portrait-lifestyle", selected: false, ar: 1.852, alt: "Mid-air jump beneath the Arc de Triomphe" },
+  { file: "portrait-lifestyle/portrait-lifestyle-020.jpg", c: "portrait-lifestyle", selected: false, ar: 1.5, alt: "Silhouette of a woman against the sun on a canal bridge" },
+  { file: "portrait-lifestyle/portrait-lifestyle-010.jpg", c: "portrait-lifestyle", selected: false, ar: 1.5, alt: "Woman in a red cap on a Navigli canal bridge" },
+  { file: "portrait-lifestyle/portrait-lifestyle-007.jpg", c: "portrait-lifestyle", selected: false, ar: 1.5, alt: "Woman in a beige coat and red cap beside a bicycle under a tree" },
+  { file: "portrait-lifestyle/portrait-lifestyle-019.jpg", c: "portrait-lifestyle", selected: false, ar: 1.5, alt: "Group of friends with cameras posing on an outdoor staircase" },
+  { file: "portrait-lifestyle/portrait-lifestyle-022.jpg", c: "portrait-lifestyle", selected: false, ar: 1.5, alt: "Woman in a red cap and beige coat on the steps of a canal bridge, apartment blocks behind" },
+  { file: "portrait-lifestyle/portrait-lifestyle-021.jpg", c: "portrait-lifestyle", selected: false, ar: 1.5, alt: "Photographer taking a picture in front of a graffiti wall" },
+  { file: "portrait-lifestyle/portrait-lifestyle-011.jpg", c: "portrait-lifestyle", selected: false, ar: 1.333, alt: "Man lighting a cigarette at night, city lights behind him" },
+  { file: "fashion-brand/fashion-brand-006.jpg", c: "fashion-brand", selected: 5, ar: 1.5, alt: "Woman in a red cap laughing against a painted shop shutter" },
+  { file: "fashion-brand/fashion-brand-009.jpg", c: "fashion-brand", selected: false, ar: 1.5, alt: "Woman in a red cap sitting cross-legged in front of a colourful mural" },
+  { file: "fashion-brand/fashion-brand-005.jpg", c: "fashion-brand", selected: false, ar: 0.563, alt: "Man in a black leather jacket outside a luxury boutique beside a black sports car" },
+  { file: "fashion-brand/fashion-brand-013.jpg", c: "fashion-brand", selected: false, ar: 1.5, alt: "Woman in a red cap by a sun mural as a car streaks past in motion blur" },
+  { file: "fashion-brand/fashion-brand-010.jpg", c: "fashion-brand", selected: false, ar: 1.779, alt: "Man in a leather jacket leaning on a stone plinth, red London bus passing" },
+  { file: "fashion-brand/fashion-brand-007.jpg", c: "fashion-brand", selected: false, ar: 1.549, alt: "Man in a leather jacket and jeans, arms crossed, by a bronze lion in Trafalgar Square" },
+  { file: "fashion-brand/fashion-brand-008.jpg", c: "fashion-brand", selected: false, ar: 1.333, alt: "Black-and-white portrait of a man in a blazer on the Thames at night" },
+  { file: "fashion-brand/fashion-brand-012.jpg", c: "fashion-brand", selected: false, ar: 1.5, alt: "Woman in a red cap and grey knit, hands to her face, against a graffiti wall" },
+  { file: "fashion-brand/fashion-brand-011.jpg", c: "fashion-brand", selected: false, ar: 1.865, alt: "Black-and-white figure on steps with Big Ben behind" },
+  { file: "architecture/architecture-001.jpg", c: "architecture", selected: 4, ar: 0.75, alt: "Sagrada Família spires against a clear blue sky" },
+  { file: "architecture/architecture-004.jpg", c: "architecture", selected: 8, ar: 1.433, alt: "Visitors in a gilded Louvre gallery with a painted ceiling" },
+  { file: "architecture/architecture-005.jpg", c: "architecture", selected: 6, ar: 1.5, alt: "Gondolier passing under the Rialto Bridge" },
+  { file: "architecture/architecture-003.jpg", c: "architecture", selected: false, ar: 1.5, alt: "Sacré-Cœur facade with lamp posts and garden" },
+  { file: "architecture/architecture-006.jpg", c: "architecture", selected: false, ar: 1.333, alt: "Eiffel Tower from below on a bright day" },
+  { file: "architecture/architecture-008.jpg", c: "architecture", selected: false, ar: 1.5, alt: "Crowds on the steps beneath the white domes of Sacré-Cœur" },
+  { file: "architecture/architecture-011.jpg", c: "architecture", selected: false, ar: 1.5, alt: "Paris rooftops stretching to the Eiffel Tower in haze" },
+  { file: "architecture/architecture-009.jpg", c: "architecture", selected: false, ar: 1.779, alt: "Gilded Victoria Memorial statue in London" },
+  { file: "architecture/architecture-002.jpg", c: "architecture", selected: false, ar: 0.717, alt: "The Louvre courtyard and glass pyramid" },
+  { file: "architecture/architecture-010.jpg", c: "architecture", selected: false, ar: 1.5, alt: "Gondolas and a lantern on the Grand Canal" },
+  { file: "architecture/architecture-007.jpg", c: "architecture", selected: false, ar: 1.5, alt: "Narrow Venice canal lined with old houses and moored boats" },
+  { file: "architecture/architecture-012.jpg", c: "architecture", selected: false, ar: 1.5, alt: "Arc de Triomphe lit up at night from above" },
+  { file: "landscape-travel/landscape-travel-002.jpg", c: "landscape-travel", selected: 2, ar: 1.333, alt: "Bison grazing in a golden meadow beneath a snow-capped peak" },
+  { file: "landscape-travel/landscape-travel-005.jpg", c: "landscape-travel", selected: false, ar: 0.75, alt: "Monaco harbour with yachts below the palace" },
+  { file: "landscape-travel/landscape-travel-003.jpg", c: "landscape-travel", selected: false, ar: 1.333, alt: "Sunset over the Venice lagoon with a boat crossing" },
+  { file: "landscape-travel/landscape-travel-006.jpg", c: "landscape-travel", selected: false, ar: 0.75, alt: "Pebble beach and seafront promenade in Nice" },
+  { file: "landscape-travel/landscape-travel-004.jpg", c: "landscape-travel", selected: false, ar: 0.668, alt: "Green mountain ridges under bright clouds" },
+  { file: "landscape-travel/landscape-travel-009.jpg", c: "landscape-travel", selected: false, ar: 1.779, alt: "Autumn avenue of plane trees in a London park" },
+  { file: "landscape-travel/landscape-travel-001.jpg", c: "landscape-travel", selected: false, ar: 0.75, alt: "Flag and crowd silhouetted at sunset on the Venice waterfront" },
+  { file: "landscape-travel/landscape-travel-007.jpg", c: "landscape-travel", selected: false, ar: 0.668, alt: "Clouds rolling over forested mountains" },
+  { file: "landscape-travel/landscape-travel-008.jpg", c: "landscape-travel", selected: false, ar: 1.333, alt: "Silhouettes on the shore at dusk, Venice skyline across the water" },
+  { file: "landscape-travel/landscape-travel-010.jpg", c: "landscape-travel", selected: false, ar: 1.333, alt: "Lone figure on a breakwater at night, harbour lights beyond" },
+  { file: "street-night/street-night-002.jpg", c: "street-night", selected: 7, ar: 1.5, alt: "Pigeons scattering around a figure on a sunlit canal bridge" },
+  { file: "street-night/street-night-006.jpg", c: "street-night", selected: false, ar: 1.5, alt: "Artists at their easels in Montmartre" },
+  { file: "street-night/street-night-005.jpg", c: "street-night", selected: false, ar: 1.333, alt: "Man outside a lantern-lit pub at night" },
+  { file: "street-night/street-night-011.jpg", c: "street-night", selected: false, ar: 0.667, alt: "Shadow of hands making a heart over a printed page" },
+  { file: "street-night/street-night-012.jpg", c: "street-night", selected: false, ar: 0.668, alt: "Mosaic sculpture dusted with snow" },
+  { file: "street-night/street-night-008.jpg", c: "street-night", selected: false, ar: 1.5, alt: "Woman with arms out as pigeons take flight on a canal bridge" },
+  { file: "street-night/street-night-001.jpg", c: "street-night", selected: 9, ar: 0.668, alt: "Neon signs and traffic on a busy honky-tonk street at night" },
+  { file: "street-night/street-night-003.jpg", c: "street-night", selected: false, ar: 0.668, alt: "Bars and neon signs on a downtown street at night" },
+  { file: "street-night/street-night-004.jpg", c: "street-night", selected: false, ar: 0.668, alt: "Glowing neon signs and a street lamp at night" },
+  { file: "street-night/street-night-010.jpg", c: "street-night", selected: false, ar: 0.667, alt: "Hand reaching toward a graffiti skull mural" },
+  { file: "street-night/street-night-009.jpg", c: "street-night", selected: false, ar: 1.554, alt: "Paris street through a fisheye lens" },
+  { file: "street-night/street-night-007.jpg", c: "street-night", selected: false, ar: 0.668, alt: "Neon guitar sign on a brick building at night" },
+  { file: "events-motorsport/events-motorsport-001.jpg", c: "events-motorsport", selected: 1, ar: 1.333, alt: "Champagne spray and flags over a Formula 1 podium" },
+  { file: "events-motorsport/events-motorsport-003.jpg", c: "events-motorsport", selected: false, ar: 1.333, alt: "Vintage red Ferrari in front of a grand villa" },
+  { file: "events-motorsport/events-motorsport-002.jpg", c: "events-motorsport", selected: false, ar: 1.333, alt: "Ferrari Formula 1 car passing the grandstand at Monza" },
+  { file: "events-motorsport/events-motorsport-004.jpg", c: "events-motorsport", selected: false, ar: 0.667, alt: "Crowds and fairground rides at Oktoberfest" },
+  { file: "events-motorsport/events-motorsport-005.jpg", c: "events-motorsport", selected: false, ar: 0.667, alt: "Fairground ride and beer-tent crowds at Oktoberfest" }
 ];
 
 /* ============================================================ */
@@ -409,15 +410,30 @@ const PHOTOS = [
     });
     $("panel").setAttribute("aria-labelledby", "tab-" + col.id);
     intro.textContent = col.intro || "";
+    layout();
+  }
+
+  /* Masonry: each photo goes into the currently shortest column, so the
+     list order (best first) reads left to right across the top rows. */
+  function colCount(){ const w = grid.clientWidth || window.innerWidth; return w > 860 ? 3 : w > 520 ? 2 : 1; }
+  let lastCols = 0;
+  function layout(){
+    const n = colCount(); lastCols = n;
     grid.innerHTML = "";
+    const cols = [], heights = [];
+    for (let k = 0; k < n; k++) { const c = document.createElement("div"); c.className = "col"; grid.appendChild(c); cols.push(c); heights.push(0); }
     current.forEach((p, i) => {
       const b = document.createElement("button");
       b.className = "ph"; b.type = "button"; b.setAttribute("aria-label", "Open photo: " + p.alt);
       const img = document.createElement("img");
-      img.src = "images/" + p.file; img.alt = p.alt; img.loading = "lazy"; img.decoding = "async";
-      b.appendChild(img); b.onclick = () => openLb(i); grid.appendChild(b);
+      img.src = "images/" + p.file; img.alt = p.alt; img.loading = i < 6 ? "eager" : "lazy"; img.decoding = "async";
+      img.width = 1000; img.height = Math.round(1000 * (p.ar || 1.5));
+      b.appendChild(img); b.onclick = () => openLb(i);
+      const k = heights.indexOf(Math.min(...heights));
+      cols[k].appendChild(b); heights[k] += (p.ar || 1.5);
     });
   }
+  window.addEventListener("resize", () => { if (colCount() !== lastCols) layout(); });
 
   COLLECTIONS.forEach(c => {
     if (c.id !== "selected" && !PHOTOS.some(p => p.c === c.id)) return; // hide empty collections
@@ -434,7 +450,7 @@ const PHOTOS = [
     n.focus(); n.click();
   });
   const m = location.hash.match(/^#work\/(.+)$/);
-  render(m ? m[1] : "selected");
+  render(m ? m[1] : COLLECTIONS[0].id);
 
   /* Lightbox */
   const lb = $("lb"), lbImg = $("lb-img");
