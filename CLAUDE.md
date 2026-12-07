@@ -36,7 +36,7 @@ To add a collection, add an entry to `COLLECTIONS` (id in kebab-case), a matchin
    - Street & Night: neon, night streets, crowds in passing, graffiti, chance moments and texture.
    - Events & Motorsport: race weekends, festivals, cars and crowds at an event.
    - Not on site: personal snaps (selfies, friends' group shots, memes), near-duplicates and test frames. Ask if unsure.
-   Also move the original into the matching subfolder of Desktop/Stella (`<collection-id>/`, or `not-on-site/`), keeping its original filename.
+   Also move the original into the matching subfolder of Desktop/Stella (`<collection-id>/`, or `not-on-site/`), keeping its original filename. A loose file whose name (ignoring extension and a trailing " 2") matches a photo already sorted is a duplicate: compare resolution, and if it is no larger, move it to `duplicates/`.
 2. **Size.** Long edge **1800 px**, JPEG quality **82**, progressive, sRGB. **Strip all metadata** (EXIF/GPS) and apply the EXIF rotation before saving. Aim for under 500 KB each (hard limit 800 KB).
 3. **Name.** `images/<collection-id>/<collection-id>-NNN.jpg`, numbered with three digits and continuing from the last number in that folder (e.g. `fashion-brand-005.jpg`). Lower case, no spaces. Never reuse or renumber existing files.
 4. **List.** Add one line per photo to `PHOTOS` in `index.html`, in the order it should appear in its collection:
@@ -51,7 +51,7 @@ To add a collection, add an entry to `COLLECTIONS` (id in kebab-case), a matchin
 
 ## Originals
 
-Full-resolution originals stay on Harry's Mac in Desktop/Stella, sorted into one subfolder per collection (`portrait-lifestyle/`, `fashion-brand/`, `architecture/`, `landscape-travel/`, `street-night/`, `events-motorsport/`) plus `not-on-site/`. New, unsorted photos are dropped loose at the top of Desktop/Stella. They never go in this repo; only resized web copies go in `images/`.
+Full-resolution originals stay on Harry's Mac in Desktop/Stella, sorted into one subfolder per collection (`portrait-lifestyle/`, `fashion-brand/`, `architecture/`, `landscape-travel/`, `street-night/`, `events-motorsport/`) plus `not-on-site/`, `about/` (Harry's own profile photos, never in a gallery) and `duplicates/` (extra copies of photos already sorted, safe for Harry to delete). New, unsorted photos are dropped loose at the top of Desktop/Stella. They never go in this repo; only resized web copies go in `images/`.
 
 Retired file names (never reuse): `portrait-lifestyle-001…004`, `fashion-brand-001…004`, `architecture-travel-001…005`.
 
