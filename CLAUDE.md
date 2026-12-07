@@ -16,8 +16,8 @@ Full brand book: the "Stella Serene" design system artifact (https://claude.ai/a
 
 Tabs come from the `COLLECTIONS` list in `index.html`, in that order:
 
-1. `selected`: Selected work (first tab, opens by default; built from photos with a `selected` rank). #1 is the Montmartre artist (`street-night-013`), which Harry asked to have in the primary position; fashion fills #2–#3.
-2. `fashion-brand`: Fashion & Brand (fashion is the primary showcase after Selected work)
+1. `fashion-brand`: Fashion & Brand (first tab, opens by default when someone visits the site; Harry's request)
+2. `selected`: Selected work (built from photos with a `selected` rank). #1 is the Montmartre artist (`street-night-013`), which Harry asked to have in the primary position; fashion fills #2–#3.
 3. `portrait-lifestyle`: Portrait & Lifestyle
 4. `architecture`: Architecture
 5. `landscape-travel`: Landscape & Travel
@@ -73,7 +73,7 @@ When Harry pastes one: reorder the `PHOTOS` lines so each collection appears in 
 
 ## Page order
 
-Hero (studio name + "Photography by Harry Crisp") → Work (Selected work first) → About Harry → Services → Process → Book a shoot.
+Hero (studio name + "Photography by Harry Crisp") → Work (Fashion & Brand tab open first) → About Harry → Services → Process → Book a shoot.
 
 ## Placeholders still to fill
 
