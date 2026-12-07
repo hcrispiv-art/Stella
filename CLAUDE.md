@@ -19,17 +19,24 @@ Tabs come from the `COLLECTIONS` list in `index.html`, in that order:
 1. `selected`: Selected work (always first; built from photos marked `selected: true`)
 2. `portrait-lifestyle`: Portrait & Lifestyle
 3. `fashion-brand`: Fashion & Brand
-4. `architecture-travel`: Architecture & Travel
+4. `architecture`: Architecture
+5. `landscape-travel`: Landscape & Travel
+6. `street-night`: Street & Night
+7. `events-motorsport`: Events & Motorsport
 
-To add a collection, add an entry to `COLLECTIONS` (id in kebab-case) and a matching folder under `images/`. A collection with no photos is hidden automatically.
+To add a collection, add an entry to `COLLECTIONS` (id in kebab-case), a matching folder under `images/` and a matching subfolder in Desktop/Stella. A collection with no photos is hidden automatically. A new collection is a major change, so ask first.
 
 ## Adding a new batch of photos
 
 1. **Sort.** Look at each photo and put it in the collection that best serves a client browsing that service:
-   - Portrait & Lifestyle: a person is the subject; personal, candid or couple shots.
-   - Fashion & Brand: styling, outfit, product or a campaign look is the point.
-   - Architecture & Travel: buildings, interiors, city texture, landscapes, places.
-   - Leave out personal snaps (selfies, friends, blurry or test frames). Ask if unsure.
+   - Portrait & Lifestyle: a person is the subject; portraits, candid and lifestyle moments.
+   - Fashion & Brand: the outfit, styling, product or a campaign look is the point.
+   - Architecture: buildings, landmarks, interiors, canals and city views where the built place is the subject.
+   - Landscape & Travel: mountains, coastlines, sunsets, harbours and nature.
+   - Street & Night: neon, night streets, crowds in passing, graffiti, chance moments and texture.
+   - Events & Motorsport: race weekends, festivals, cars and crowds at an event.
+   - Not on site: personal snaps (selfies, friends' group shots, memes), near-duplicates and test frames. Ask if unsure.
+   Also move the original into the matching subfolder of Desktop/Stella (`<collection-id>/`, or `not-on-site/`), keeping its original filename.
 2. **Size.** Long edge **1800 px**, JPEG quality **82**, progressive, sRGB. **Strip all metadata** (EXIF/GPS) and apply the EXIF rotation before saving. Aim for under 500 KB each (hard limit 800 KB).
 3. **Name.** `images/<collection-id>/<collection-id>-NNN.jpg`, numbered with three digits and continuing from the last number in that folder (e.g. `fashion-brand-005.jpg`). Lower case, no spaces. Never reuse or renumber existing files.
 4. **List.** Add one line per photo to `PHOTOS` in `index.html`, in the order it should appear in its collection:
@@ -38,12 +45,15 @@ To add a collection, add an entry to `COLLECTIONS` (id in kebab-case) and a matc
    ```
    Every photo needs a real `alt` description.
 5. **Selected work.** Keep **6–9** photos marked `selected: true`, with at least one from each collection, favouring the strongest, most varied frames. If the new batch has a stronger frame, swap it in and tell the owner which one you replaced.
-6. **Hero.** The hero image is `fashion-brand-001.jpg` (landscape). Only change it when asked.
+6. **Hero.** The hero image is `landscape-travel/landscape-travel-001.jpg` (Venice flag at sunset). Only change it when asked. The About photo is `portrait-lifestyle-021.jpg` (photographer at the graffiti wall).
+   Phone-app black frames: crop them off before resizing (never auto-trim dark night photos).
 7. Commit (`Add <n> photos to <collection>`) and push to `main`; Netlify publishes within a minute.
 
 ## Originals
 
-Full-resolution originals stay on Stella's Mac (Desktop/Stella), never in this repo. Only resized web copies go in `images/`.
+Full-resolution originals stay on Stella's Mac in Desktop/Stella, sorted into one subfolder per collection (`portrait-lifestyle/`, `fashion-brand/`, `architecture/`, `landscape-travel/`, `street-night/`, `events-motorsport/`) plus `not-on-site/`. New, unsorted photos are dropped loose at the top of Desktop/Stella. They never go in this repo; only resized web copies go in `images/`.
+
+Retired file names (never reuse): `portrait-lifestyle-001…004`, `fashion-brand-001…004`, `architecture-travel-001…005`.
 
 ## Placeholders still to fill
 
