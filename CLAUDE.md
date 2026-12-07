@@ -6,9 +6,11 @@ One static `index.html`, no build step. Hosted on Netlify, deployed automaticall
 ## Brand (do not change without asking Stella/Harry)
 
 - **Logo:** Direction C, the "stacked crest": a gold Cinzel `S` over a black Cinzel `S`, split by a short black rule, inside a gold outer frame and a black hairline inner frame. Built in CSS (`.crest`) in `index.html`; favicon is `assets/favicon.svg`.
-- **Colours:** white `#FFFFFF` background · black `#111111` text and accents · gold `#B8954F` for the logo, frames, rules and large display type · darker gold `#8C6A2F` for any gold text under 24px (it passes contrast on white; `#B8954F` doesn't).
+- **Colours:** white `#FFFFFF` background · black `#111111` text and accents · gold `#B8954F` for the logo, frames, rules and focus rings only, never text (2.8:1 on white) · darker gold `#8C6A2F` for all gold lettering (5.0:1).
 - **Type:** Cinzel (headings, nav, labels, uppercase with wide letter-spacing) · Cormorant Garamond (body; italic for emphasis words in headings).
 - **Major design changes** (logo, colours, fonts, layout, new sections) must be run past the owner before you make them. Adding or reordering photos is not a major change.
+
+Full brand book: the "Stella Serene" design system artifact (https://claude.ai/artifact/9diXKVLUSVcPxYG94giRJY).
 
 ## Collections and tab order
 
