@@ -56,6 +56,8 @@ Full-resolution originals stay on Harry's Mac in Desktop/Stella, sorted into one
 
 Retired file names (never reuse): `portrait-lifestyle-001…004`, `fashion-brand-001…004`, `architecture-travel-001…005`.
 
+**7 Dec 2026: all photos taken down at Harry's request.** `PHOTOS` is empty and `images/` is removed; the Work section shows a "coming soon" note. Re-add photos only when Harry asks; continue numbering after the retired names above and the 2026 set (portrait-lifestyle up to 022, fashion-brand up to 013, architecture 012, landscape-travel 010, street-night 012, events-motorsport 005).
+
 ## Page order
 
 Hero (studio name + "Photography by Harry Crisp") → Work (Selected work first) → About Harry → Services → Process → Book a shoot.
