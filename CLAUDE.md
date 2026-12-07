@@ -75,8 +75,11 @@ When Harry pastes one: reorder the `PHOTOS` lines so each collection appears in 
 
 Hero (studio name + "Photography by Harry Crisp") → Work (Fashion & Brand tab open first) → About Harry → Services → Process → Book a shoot.
 
+## Contact
+
+Booking email `hcrispiv@gmail.com`, WhatsApp +39 352 267 0018 (`CONTACT` near the top of the script in `index.html`; `whatsapp` is digits only).
+
 ## Placeholders still to fill
 
-- `CONTACT.email` (currently `hello@stellaserene.com`; confirm it exists) and `CONTACT.whatsapp` (empty = button hidden), near the top of the script in `index.html`.
 - About bio: `[BIO …]` paragraph, and `[CITY]` under Based.
 - Service prices: `[YOUR PRICE]`.
