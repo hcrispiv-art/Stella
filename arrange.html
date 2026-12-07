@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Arrange photos · Stella Serene</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111;--muted:#5A5A5A;--rule:#E6E1D8;--gold:#B8954F;--gold-text:#8C6A2F;--display:'Cinzel',serif;--body:'Cormorant Garamond',Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font-family:var(--body);font-size:18px}
+header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);border-bottom:1px solid var(--rule);padding:16px 24px;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between}
+h1{font-family:var(--display);font-weight:400;font-size:18px;letter-spacing:.24em;margin:0}
+.help{color:var(--muted);font-style:italic;margin:0;max-width:640px}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;padding:0 24px;border-bottom:1px solid var(--rule)}
+.tab{background:none;border:0;border-bottom:2px solid transparent;padding:14px 12px;font-family:var(--display);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);cursor:pointer;min-height:48px}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--gold)}
+.tab .n{color:var(--gold-text);margin-left:6px}
+main{padding:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.card{position:relative;border:1px solid var(--rule);background:#F4F2EE;touch-action:none;user-select:none;cursor:grab}
+.card img{display:block;width:100%;height:190px;object-fit:cover;pointer-events:none}
+.card .pos{position:absolute;top:6px;left:6px;background:#111;color:#fff;font-family:var(--display);font-size:12px;min-width:26px;height:26px;display:flex;align-items:center;justify-content:center;padding:0 6px}
+.card .bar{display:flex;justify-content:space-between;align-items:center;padding:4px;background:#fff;border-top:1px solid var(--rule)}
+.card button{background:none;border:1px solid var(--rule);min-width:40px;min-height:40px;cursor:pointer;font-size:16px;color:var(--ink)}
+.card button:hover{border-color:var(--gold)}
+.card button.star[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#fff}
+.card.dragging{opacity:.35}
+.card.over{outline:2px solid var(--gold);outline-offset:2px}
+.btn{font-family:var(--display);font-size:12px;letter-spacing:.2em;text-transform:uppercase;padding:14px 20px;border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer;min-height:48px}
+.btn.ghost{background:#fff;color:var(--ink)}
+.out{margin:24px;display:none}
+.out textarea{width:100%;height:220px;font-family:ui-monospace,Menlo,monospace;font-size:13px;border:1px solid var(--rule);padding:12px}
+.note{color:var(--gold-text);font-family:var(--display);font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>ARRANGE PHOTOS</h1>
+    <p class="help">Drag photos into the order you want (or use the arrows). Tap ☆ to put a photo in Selected work. When you're done, press <b>Copy order</b> and paste it to Claude to publish.</p>
+  </div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <button class="btn ghost" id="reset" type="button">Undo all changes</button>
+    <button class="btn" id="copy" type="button">Copy order</button>
+  </div>
+</header>
+<div class="tabs" id="tabs" role="tablist"></div>
+<main><div class="grid" id="grid"></div></main>
+<div class="out" id="out">
+  <p class="note" id="copied">Copied. Paste this to Claude:</p>
+  <textarea id="text" readonly></textarea>
+</div>
+<script>
+(async function(){
+  const html = await fetch('index.html?' + Date.now()).then(r => r.text());
+  const grab = name => { const m = html.match(new RegExp('const ' + name + ' = (\\[[\\s\\S]*?\\n\\]);')); return Function('return ' + m[1])(); };
+  const COLLECTIONS = grab('COLLECTIONS'), PHOTOS0 = grab('PHOTOS');
+  const stem = f => f.split('/').pop().replace('.jpg', '');
+  let state;
+  function init(){
+    state = {};
+    COLLECTIONS.forEach(c => {
+      state[c.id] = c.id === 'selected'
+        ? PHOTOS0.filter(p => p.selected).sort((a, b) => a.selected - b.selected).map(p => p.file)
+        : PHOTOS0.filter(p => p.c === c.id).map(p => p.file);
+    });
+  }
+  init();
+  const byFile = Object.fromEntries(PHOTOS0.map(p => [p.file, p]));
+  let current = COLLECTIONS.find(c => state[c.id].length)?.id || 'selected';
+  const tabsEl = document.getElementById('tabs'), grid = document.getElementById('grid');
+
+  function renderTabs(){
+    tabsEl.innerHTML = '';
+    COLLECTIONS.forEach(c => {
+      if (c.id !== 'selected' && !state[c.id].length) return;
+      const b = document.createElement('button');
+      b.className = 'tab'; b.type = 'button'; b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', c.id === current);
+      b.innerHTML = c.label + '<span class="n">' + state[c.id].length + '</span>';
+      b.onclick = () => { current = c.id; render(); };
+      tabsEl.appendChild(b);
+    });
+  }
+  function move(from, to){
+    const list = state[current]; if (to < 0 || to >= list.length) return;
+    const [x] = list.splice(from, 1); list.splice(to, 0, x); render();
+  }
+  function toggleSelected(file){
+    const s = state.selected, i = s.indexOf(file);
+    if (i >= 0) s.splice(i, 1); else s.push(file);
+    render();
+  }
+  let dragIdx = null;
+  function render(){
+    renderTabs();
+    grid.innerHTML = '';
+    state[current].forEach((file, i) => {
+      const p = byFile[file];
+      const card = document.createElement('div'); card.className = 'card'; card.dataset.i = i;
+      const inSel = state.selected.includes(file);
+      card.innerHTML = '<span class="pos">' + (i + 1) + '</span><img alt="" src="images/' + file + '" loading="lazy">' +
+        '<div class="bar"><button type="button" class="l" aria-label="Move earlier">←</button>' +
+        '<button type="button" class="star" aria-pressed="' + inSel + '" aria-label="' + (inSel ? 'Remove from' : 'Add to') + ' Selected work">' + (inSel ? '★' : '☆') + '</button>' +
+        '<button type="button" class="r" aria-label="Move later">→</button></div>';
+      card.title = p.alt;
+      card.querySelector('.l').onclick = e => { e.stopPropagation(); move(i, i - 1); };
+      card.querySelector('.r').onclick = e => { e.stopPropagation(); move(i, i + 1); };
+      card.querySelector('.star').onclick = e => { e.stopPropagation(); toggleSelected(file); };
+      card.addEventListener('pointerdown', e => {
+        if (e.target.closest('button')) return;
+        dragIdx = i; card.classList.add('dragging'); card.setPointerCapture(e.pointerId);
+      });
+      card.addEventListener('pointermove', e => {
+        if (dragIdx === null) return;
+        const el = document.elementFromPoint(e.clientX, e.clientY)?.closest('.card');
+        grid.querySelectorAll('.over').forEach(x => x.classList.remove('over'));
+        if (el && +el.dataset.i !== dragIdx) el.classList.add('over');
+      });
+      card.addEventListener('pointerup', e => {
+        if (dragIdx === null) return;
+        const el = document.elementFromPoint(e.clientX, e.clientY)?.closest('.card');
+        const from = dragIdx; dragIdx = null;
+        if (el && +el.dataset.i !== from) move(from, +el.dataset.i); else render();
+      });
+      grid.appendChild(card);
+    });
+  }
+  render();
+
+  document.getElementById('reset').onclick = () => { if (confirmReset()) { init(); render(); } };
+  function confirmReset(){ const b = document.getElementById('reset'); if (b.dataset.armed) { delete b.dataset.armed; b.textContent = 'Undo all changes'; return true; } b.dataset.armed = 1; b.textContent = 'Tap again to undo'; setTimeout(() => { delete b.dataset.armed; b.textContent = 'Undo all changes'; }, 3000); return false; }
+  document.getElementById('copy').onclick = async () => {
+    const lines = ['STELLA SERENE PHOTO ORDER'];
+    COLLECTIONS.forEach(c => { if (state[c.id].length) lines.push(c.id + ': ' + state[c.id].map(stem).join(', ')); });
+    const txt = lines.join('\n');
+    const ta = document.getElementById('text'); ta.value = txt;
+    document.getElementById('out').style.display = 'block';
+    try { await navigator.clipboard.writeText(txt); document.getElementById('copied').textContent = 'Copied. Paste this to Claude:'; }
+    catch (e) { ta.select(); document.getElementById('copied').textContent = 'Select all and copy this, then paste it to Claude:'; }
+    document.getElementById('out').scrollIntoView({behavior: 'smooth'});
+  };
+})();
+</script>
+</body>
+</html>

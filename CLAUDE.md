@@ -59,6 +59,18 @@ Next free numbers: fashion-brand-035, portrait-lifestyle-030, architecture-020, 
 fashion-brand 026–034 are the Elegante Fashion "Tutto Passa" tee shoot in the Milan Galleria (030–034 converted from Sony RAW with a light auto-contrast). Sony RAW (.ARW) files convert fine with ImageMagick: `convert in.ARW -auto-orient -resize 1800x1800 out.jpg`.
 Harry has explicitly chosen some photos the sorting rules would normally leave off (friends' group shots, photos of himself); keep them unless he says otherwise.
 
+## Harry's manual order (arrange.html)
+
+`stellaserene.com/arrange.html` is Harry's private arranging page (noindex, not linked from the site). It reads `PHOTOS` and `COLLECTIONS` straight from `index.html`, lets him drag photos within each tab and star/unstar photos for Selected work, then gives him a text block to paste to Claude:
+
+```
+STELLA SERENE PHOTO ORDER
+selected: street-night-013, fashion-brand-014, …
+fashion-brand: fashion-brand-014, fashion-brand-026, …
+```
+
+When Harry pastes one: reorder the `PHOTOS` lines so each collection appears in exactly that order, set `selected` to each photo's 1-based position in the `selected:` line (everything else `selected: false`), keep every photo, check no file is missing or invented, push, and confirm. **Harry's manual order always wins** over the automatic ordering rules (best-3-then-colour, 6–9 Selected limit, "fashion ranked by quality"); only re-sort a collection automatically when he adds new photos to it, and then append new photos where they fit without disturbing his arranged order unless he asks. If `arrange.html` and `index.html` drift (e.g. a new field), keep the page's regex (`const PHOTOS = [` … `\n];`) working.
+
 ## Page order
 
 Hero (studio name + "Photography by Harry Crisp") → Work (Selected work first) → About Harry → Services → Process → Book a shoot.
