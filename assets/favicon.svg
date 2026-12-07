@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 64">
+  <rect x="1" y="1" width="46" height="62" fill="#FFFFFF" stroke="#B8954F" stroke-width="2"/>
+  <rect x="5" y="5" width="38" height="54" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="24" y="29" text-anchor="middle" font-family="Cinzel, 'Times New Roman', serif" font-size="22" fill="#B8954F">S</text>
+  <line x1="18" y1="33" x2="30" y2="33" stroke="#111111" stroke-width="1"/>
+  <text x="24" y="53" text-anchor="middle" font-family="Cinzel, 'Times New Roman', serif" font-size="22" fill="#111111">S</text>
+</svg>
