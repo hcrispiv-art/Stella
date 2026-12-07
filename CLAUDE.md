@@ -16,9 +16,9 @@ Full brand book: the "Stella Serene" design system artifact (https://claude.ai/a
 
 Tabs come from the `COLLECTIONS` list in `index.html`, in that order:
 
-1. `fashion-brand`: Fashion & Brand (first tab, opens by default: fashion is the primary showcase)
-2. `portrait-lifestyle`: Portrait & Lifestyle
-3. `selected`: Selected work (built from photos with a `selected` rank; hidden while no photo has a rank)
+1. `selected`: Selected work (first tab, opens by default; built from photos with a `selected` rank). #1 is the Montmartre artist (`street-night-013`), which Harry asked to have in the primary position; fashion fills #2–#3.
+2. `fashion-brand`: Fashion & Brand (fashion is the primary showcase after Selected work)
+3. `portrait-lifestyle`: Portrait & Lifestyle
 4. `architecture`: Architecture
 5. `landscape-travel`: Landscape & Travel
 6. `street-night`: Street & Night
@@ -54,7 +54,7 @@ To add a collection, add an entry to `COLLECTIONS` (id in kebab-case), a matchin
 
 Full-resolution originals stay on Harry's Mac in Desktop/Stella, sorted into one subfolder per collection (`portrait-lifestyle/`, `fashion-brand/`, `architecture/`, `landscape-travel/`, `street-night/`, `events-motorsport/`) plus `not-on-site/`, `about/` (Harry's own profile photos, never in a gallery) and `duplicates/` (extra copies of photos already sorted, safe for Harry to delete). New, unsorted photos are dropped loose at the top of Desktop/Stella. They never go in this repo; only resized web copies go in `images/`.
 
-**7 Dec 2026 (evening): site rebuilt from photos Harry chose.** Everything else was taken down earlier that day at his request; only add photos he sends or asks for. 37 photos live: fashion-brand 014–025 (ranked by quality across the whole tab), portrait-lifestyle 023–029, architecture 013–019, landscape-travel 011–017, street-night 013–014, events-motorsport 006–007. No Selected-work ranks for now. About photo: `images/about/harry-crisp-bw.jpg`. Hero: `landscape-travel/landscape-travel-011.jpg` (Venice flag).
+**7 Dec 2026 (evening): site rebuilt from photos Harry chose.** Everything else was taken down earlier that day at his request; only add photos he sends or asks for. 37 photos live: fashion-brand 014–025 (ranked by quality across the whole tab), portrait-lifestyle 023–029, architecture 013–019, landscape-travel 011–017, street-night 013–014, events-motorsport 006–007. Selected work ranks 1–9: street-night-013, fashion-brand-014, fashion-brand-025, portrait-lifestyle-028, landscape-travel-017, architecture-018, events-motorsport-006, fashion-brand-015, events-motorsport-007. About photo: `images/about/harry-crisp-bw.jpg`. Hero: `landscape-travel/landscape-travel-011.jpg` (Venice flag).
 Next free numbers: fashion-brand-026, portrait-lifestyle-030, architecture-020, landscape-travel-018, street-night-015, events-motorsport-008. Never reuse a lower number in any collection (retired: portrait-lifestyle 001–022, fashion-brand 001–013, architecture 001–012, landscape-travel 001–010, street-night 001–012, events-motorsport 001–005, architecture-travel 001–005).
 Harry has explicitly chosen some photos the sorting rules would normally leave off (friends' group shots, photos of himself); keep them unless he says otherwise.
 
