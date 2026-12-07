@@ -16,9 +16,9 @@ Full brand book: the "Stella Serene" design system artifact (https://claude.ai/a
 
 Tabs come from the `COLLECTIONS` list in `index.html`, in that order:
 
-1. `portrait-lifestyle`: Portrait & Lifestyle (first tab, opens by default)
-2. `selected`: Selected work (built from photos with a `selected` rank)
-3. `fashion-brand`: Fashion & Brand
+1. `fashion-brand`: Fashion & Brand (first tab, opens by default: fashion is the primary showcase)
+2. `portrait-lifestyle`: Portrait & Lifestyle
+3. `selected`: Selected work (built from photos with a `selected` rank; hidden while no photo has a rank)
 4. `architecture`: Architecture
 5. `landscape-travel`: Landscape & Travel
 6. `street-night`: Street & Night
@@ -46,7 +46,7 @@ To add a collection, add an entry to `COLLECTIONS` (id in kebab-case), a matchin
    `ar` = height ÷ width of the web copy (the masonry layout uses it). Every photo needs a real `alt` description.
    **Order within a collection:** the 3 strongest photos first (they fill the top row, left to right). Then the rest grouped by colour: colourful groups first (warm reds/oranges, gold/yellow, green, blue), each group ordered lighter and more colourful first; then neutral and black-and-white; then dark and night shots last. Measure it: mean lightness L, colourfulness C (mean saturation × value), chroma-weighted mean hue. Dark = L < 0.26, or L < 0.30 with C < 0.15. Neutral = C < 0.12. Score = L + 1.5 × C.
 5. **Selected work.** Give **6–9** photos a rank, `selected: 1` … `selected: 9` (1 = the strongest, shown first), with at least one from each collection, favouring the strongest, most varied frames. All others are `selected: false`. If the new batch has a stronger frame, rank it in and tell Harry which one dropped out.
-6. **Hero.** The hero image is `landscape-travel/landscape-travel-001.jpg` (Venice flag at sunset). Only change it when asked. The About photo is Harry's profile photo, `images/about/harry-crisp.jpg`; it is never part of a gallery.
+6. **Hero.** The hero image is `landscape-travel/landscape-travel-011.jpg` (Venice flag at sunset). Only change it when asked. Harry's profile photo is never part of a gallery; it goes in About only when he asks for it.
    Phone-app black frames: crop them off before resizing (never auto-trim dark night photos).
 7. Commit (`Add <n> photos to <collection>`) and push to `main`; Netlify publishes within a minute.
 
@@ -56,7 +56,7 @@ Full-resolution originals stay on Harry's Mac in Desktop/Stella, sorted into one
 
 Retired file names (never reuse): `portrait-lifestyle-001…004`, `fashion-brand-001…004`, `architecture-travel-001…005`.
 
-**7 Dec 2026: all photos taken down at Harry's request.** `PHOTOS` is empty and `images/` is removed; the Work section shows a "coming soon" note. Re-add photos only when Harry asks; continue numbering after the retired names above and the 2026 set (portrait-lifestyle up to 022, fashion-brand up to 013, architecture 012, landscape-travel 010, street-night 012, events-motorsport 005).
+**7 Dec 2026 (evening): site rebuilt from 12 photos Harry chose.** Everything else was taken down earlier that day at his request; do not re-add other photos unless he asks. Live now: `fashion-brand-014…021` (the red-cap Milan canal shoot, in order of quality, best first) and `landscape-travel-011…014`. No Selected-work ranks and no About photo for now (the About section shows the crest). The hero is `landscape-travel/landscape-travel-011.jpg` (Venice flag). Numbering continues from these; also never reuse portrait-lifestyle up to 022, fashion-brand up to 013, architecture up to 012, landscape-travel up to 010, street-night up to 012, events-motorsport up to 005.
 
 ## Page order
 
