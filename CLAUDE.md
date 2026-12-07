@@ -1,9 +1,9 @@
 # Stella Serene — site rules
 
-Portfolio site for **Stella Serene Photography** (stellaserene.com).
+Portfolio site for **Stella Serene**, the photography studio of **Harry Crisp** (stellaserene.com). The site is centred on Harry and the services he offers.
 One static `index.html`, no build step. Hosted on Netlify, deployed automatically from the `main` branch of this repo.
 
-## Brand (do not change without asking Stella/Harry)
+## Brand (do not change without asking Harry)
 
 - **Logo:** Direction C, the "stacked crest": a gold Cinzel `S` over a black Cinzel `S`, split by a short black rule, inside a gold outer frame and a black hairline inner frame. Built in CSS (`.crest`) in `index.html`; favicon is `assets/favicon.svg`.
 - **Colours:** white `#FFFFFF` background · black `#111111` text and accents · gold `#B8954F` for the logo, frames, rules and focus rings only, never text (2.8:1 on white) · darker gold `#8C6A2F` for all gold lettering (5.0:1).
@@ -44,19 +44,23 @@ To add a collection, add an entry to `COLLECTIONS` (id in kebab-case), a matchin
    { file: "fashion-brand/fashion-brand-005.jpg", c: "fashion-brand", selected: false, alt: "Short plain description of the photo" },
    ```
    Every photo needs a real `alt` description.
-5. **Selected work.** Keep **6–9** photos marked `selected: true`, with at least one from each collection, favouring the strongest, most varied frames. If the new batch has a stronger frame, swap it in and tell the owner which one you replaced.
-6. **Hero.** The hero image is `landscape-travel/landscape-travel-001.jpg` (Venice flag at sunset). Only change it when asked. The About photo is `portrait-lifestyle-021.jpg` (photographer at the graffiti wall).
+5. **Selected work.** Give **6–9** photos a rank, `selected: 1` … `selected: 9` (1 = the strongest, shown first), with at least one from each collection, favouring the strongest, most varied frames. All others are `selected: false`. If the new batch has a stronger frame, rank it in and tell Harry which one dropped out.
+6. **Hero.** The hero image is `landscape-travel/landscape-travel-001.jpg` (Venice flag at sunset). Only change it when asked. The About photo is Harry's profile photo, `images/about/harry-crisp.jpg`; it is never part of a gallery.
    Phone-app black frames: crop them off before resizing (never auto-trim dark night photos).
 7. Commit (`Add <n> photos to <collection>`) and push to `main`; Netlify publishes within a minute.
 
 ## Originals
 
-Full-resolution originals stay on Stella's Mac in Desktop/Stella, sorted into one subfolder per collection (`portrait-lifestyle/`, `fashion-brand/`, `architecture/`, `landscape-travel/`, `street-night/`, `events-motorsport/`) plus `not-on-site/`. New, unsorted photos are dropped loose at the top of Desktop/Stella. They never go in this repo; only resized web copies go in `images/`.
+Full-resolution originals stay on Harry's Mac in Desktop/Stella, sorted into one subfolder per collection (`portrait-lifestyle/`, `fashion-brand/`, `architecture/`, `landscape-travel/`, `street-night/`, `events-motorsport/`) plus `not-on-site/`. New, unsorted photos are dropped loose at the top of Desktop/Stella. They never go in this repo; only resized web copies go in `images/`.
 
 Retired file names (never reuse): `portrait-lifestyle-001…004`, `fashion-brand-001…004`, `architecture-travel-001…005`.
+
+## Page order
+
+Hero (studio name + "Photography by Harry Crisp") → Work (Selected work first) → About Harry → Services → Process → Book a shoot.
 
 ## Placeholders still to fill
 
 - `CONTACT.email` (currently `hello@stellaserene.com`; confirm it exists) and `CONTACT.whatsapp` (empty = button hidden), near the top of the script in `index.html`.
-- About bio: `[BIO …]` paragraph.
+- About bio: `[BIO …]` paragraph, and `[CITY]` under Based.
 - Service prices: `[YOUR PRICE]`.

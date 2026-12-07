@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stella Serene — Photography</title>
-<meta name="description" content="Stella Serene Photography. Portrait & lifestyle, fashion & brand, architecture & travel. Based in Milan.">
+<title>Stella Serene — Photography by Harry Crisp</title>
+<meta name="description" content="Stella Serene, the photography of Harry Crisp: portrait & lifestyle, fashion & brand, architecture, travel and events.">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<meta property="og:title" content="Stella Serene — Photography">
-<meta property="og:description" content="Portrait & lifestyle, fashion & brand, architecture & travel. Milan.">
+<meta property="og:title" content="Stella Serene — Photography by Harry Crisp">
+<meta property="og:description" content="Portrait & lifestyle, fashion & brand, architecture, travel and events by Harry Crisp.">
 <meta property="og:image" content="https://stellaserene.com/images/landscape-travel/landscape-travel-001.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -61,7 +61,8 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdro
 .hero-grid{display:grid;grid-template-columns:auto 1fr;gap:70px;align-items:center}
 .hero-grid .crest{justify-self:start}
 .hero h1{font-size:clamp(40px,6.4vw,84px);letter-spacing:.14em;line-height:1.02}
-.hero .def{font-style:italic;color:var(--muted);margin:14px 0 0}
+.hero .by{font-family:var(--display);font-size:14px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-text);margin:22px 0 0}
+.hero .def{font-style:italic;color:var(--muted);margin:10px 0 0}
 .hero .tag{font-size:clamp(22px,2.2vw,28px);max-width:620px;margin:22px 0 0}
 .cats{display:flex;flex-wrap:wrap;gap:10px 26px;list-style:none;padding:0;margin:28px 0 0}
 .cats li{font-family:var(--display);font-size:12px;letter-spacing:.24em;text-transform:uppercase}
@@ -98,7 +99,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdro
 .facts dd{margin:6px 0 0;font-size:18px}
 
 /* Services */
-.services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin-top:50px}
+.services{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:50px}
 .svc{border:1px solid var(--rule);padding:36px 30px;position:relative}
 .svc::after{content:"";position:absolute;inset:6px;border:1px solid transparent;transition:border-color .3s;pointer-events:none}
 .svc:hover::after{border-color:var(--gold)}
@@ -147,16 +148,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 <header>
   <nav class="wrap nav" aria-label="Main">
-    <a class="brand" href="#top" aria-label="Stella Serene, home">
+    <a class="brand" href="#top" aria-label="Stella Serene, photography by Harry Crisp, home">
       <span class="crest crest--sm" aria-hidden="true"><span><b class="s1">S</b><i></i><b class="s2">S</b></span></span>
       <b>STELLA SERENE</b>
     </a>
     <ul>
       <li><a href="#work">Work</a></li>
-      <li><a href="#process">Process</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#services">Services</a></li>
-      <li><a class="cta" href="#contact">Inquire</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a class="cta" href="#contact">Book Harry</a></li>
     </ul>
   </nav>
 </header>
@@ -168,12 +169,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <span class="crest crest--lg" aria-hidden="true"><span><b class="s1">S</b><i></i><b class="s2">S</b></span></span>
         <div>
           <h1>Stella<br>Serene</h1>
+          <p class="by">Photography by Harry Crisp</p>
           <p class="def"><em>serena</em> · Italian, “calm, clear, untroubled”</p>
           <p class="tag">Photography for people, brands and places, made unhurried, with an eye for honest light.</p>
           <ul class="cats">
             <li>Portrait &amp; Lifestyle</li>
             <li>Fashion &amp; Brand</li>
             <li>Architecture &amp; Travel</li>
+            <li>Events &amp; Motorsport</li>
           </ul>
         </div>
       </div>
@@ -201,32 +204,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     </div>
   </section>
 
-  <section id="process">
-    <div class="wrap">
-      <p class="eyebrow">Behind the lens</p>
-      <h2>How a <em>Stella Serene</em> shoot comes together</h2>
-      <div class="steps">
-        <div class="step"><h3>Plan the story</h3><p>A short call about who the photos are for, where they'll live, and the mood you want.</p></div>
-        <div class="step"><h3>Find the light</h3><p>Locations and timing chosen around the light: golden hour streets, quiet interiors, blue-hour facades.</p></div>
-        <div class="step"><h3>Direct, gently</h3><p>Relaxed direction so people look like themselves, and products look their best.</p></div>
-        <div class="step"><h3>Edit &amp; deliver</h3><p>A curated, colour-graded gallery, sized for web, print and social.</p></div>
-      </div>
-    </div>
-  </section>
-
   <section id="about">
     <div class="wrap about">
-      <img src="images/portrait-lifestyle/portrait-lifestyle-021.jpg" alt="Photographer taking a picture in front of a graffiti wall" loading="lazy">
+      <img src="images/about/harry-crisp.jpg" alt="Harry Crisp, photographer, on the Thames embankment at night with the Shard behind him" loading="lazy" style="object-position:50% 30%">
       <div>
         <p class="eyebrow">About</p>
-        <h2>Ciao, I’m <em>Stella.</em></h2>
+        <h2>Ciao, I’m <em>Harry.</em></h2>
         <hr class="rule">
-        <p>[BIO — two or three sentences about Stella: how she started, what she loves to shoot, and what it feels like to be photographed by her.]</p>
-        <p>Based in Milan and available for travel, I photograph people, brands and the places they move through, with patience for the light and an eye for small, honest moments.</p>
+        <p>[BIO — two or three sentences about Harry: how he started, what he loves to shoot, and what it feels like to be photographed by him.]</p>
+        <p>Stella Serene is my studio name. I photograph people, brands, cities and events across Europe and beyond, with patience for the light and an eye for small, honest moments. I’m always happy to travel for a shoot.</p>
         <dl class="facts">
           <div><dt>Focus</dt><dd>Portrait &amp; fashion</dd></div>
-          <div><dt>Also</dt><dd>Architecture &amp; travel</dd></div>
-          <div><dt>Based</dt><dd>Milano, Italia</dd></div>
+          <div><dt>Also</dt><dd>Architecture, travel &amp; events</dd></div>
+          <div><dt>Based</dt><dd>[CITY] · travels</dd></div>
         </dl>
       </div>
     </div>
@@ -235,7 +225,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <section id="services">
     <div class="wrap">
       <p class="eyebrow">Services</p>
-      <h2>Light first, <em>then everything else.</em></h2>
+      <h2>What I <em>shoot for you.</em></h2>
       <div class="services">
         <div class="svc">
           <h3>Portrait &amp; Lifestyle</h3>
@@ -252,6 +242,24 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
           <p>Buildings, interiors, hotels and destinations, from golden hour to blue hour.</p>
           <ul><li>Location scouting</li><li>Day &amp; night coverage</li><li>[YOUR PRICE]</li></ul>
         </div>
+        <div class="svc">
+          <h3>Events &amp; Motorsport</h3>
+          <p>Race weekends, launches, festivals and private events, covered from the paddock to the party.</p>
+          <ul><li>Half or full day</li><li>Same-week highlights</li><li>[YOUR PRICE]</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <p class="eyebrow">Behind the lens</p>
+      <h2>How a <em>Stella Serene</em> shoot comes together</h2>
+      <div class="steps">
+        <div class="step"><h3>Plan the story</h3><p>A short call about who the photos are for, where they'll live, and the mood you want.</p></div>
+        <div class="step"><h3>Find the light</h3><p>Locations and timing chosen around the light: golden hour streets, quiet interiors, blue-hour facades.</p></div>
+        <div class="step"><h3>Direct, gently</h3><p>Relaxed direction so people look like themselves, and products look their best.</p></div>
+        <div class="step"><h3>Edit &amp; deliver</h3><p>A curated, colour-graded gallery, sized for web, print and social.</p></div>
       </div>
     </div>
   </section>
@@ -260,7 +268,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div class="wrap">
       <span class="crest crest--sm" aria-hidden="true" style="transform:scale(1.6)"><span><b class="s1">S</b><i></i><b class="s2">S</b></span></span>
       <p class="eyebrow">Inquire</p>
-      <h2>Book a <em>shoot</em></h2>
+      <h2>Book a shoot <em>with Harry</em></h2>
       <p>Tell me what you're shooting, when, and where the photos will be used. I reply within a day.</p>
       <a class="mail" id="mail-link" href="#"></a>
       <div class="btns">
@@ -274,7 +282,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 <footer>
   <div class="wrap">
-    <span>© <span id="yr">2026</span> Stella Serene Photography</span>
+    <span>© <span id="yr">2026</span> Stella Serene · Photography by Harry Crisp</span>
     <a id="foot-mail" href="#"></a>
   </div>
 </footer>
@@ -313,10 +321,10 @@ const COLLECTIONS = [
     intro: "Race weekends, festivals and the energy of a crowd." }
 ];
 
-/* One line per photo. file = path inside /images. selected: true = also shows in "Selected work".
+/* One line per photo. file = path inside /images. selected: false = also shows in "Selected work".
    Order within a collection = order here. */
 const PHOTOS = [
-  { file: "portrait-lifestyle/portrait-lifestyle-005.jpg", c: "portrait-lifestyle", selected: true, alt: "Woman with windswept hair at golden hour on the Venice lagoon" },
+  { file: "portrait-lifestyle/portrait-lifestyle-005.jpg", c: "portrait-lifestyle", selected: 4, alt: "Woman with windswept hair at golden hour on the Venice lagoon" },
   { file: "portrait-lifestyle/portrait-lifestyle-006.jpg", c: "portrait-lifestyle", selected: false, alt: "Young woman smiling at sunset with the Venice skyline behind her" },
   { file: "portrait-lifestyle/portrait-lifestyle-007.jpg", c: "portrait-lifestyle", selected: false, alt: "Woman in a beige coat and red cap beside a bicycle under a tree" },
   { file: "portrait-lifestyle/portrait-lifestyle-008.jpg", c: "portrait-lifestyle", selected: false, alt: "Smiling woman in a floral dress in a sunlit park" },
@@ -333,8 +341,8 @@ const PHOTOS = [
   { file: "portrait-lifestyle/portrait-lifestyle-019.jpg", c: "portrait-lifestyle", selected: false, alt: "Group of friends with cameras posing on an outdoor staircase" },
   { file: "portrait-lifestyle/portrait-lifestyle-020.jpg", c: "portrait-lifestyle", selected: false, alt: "Silhouette of a woman against the sun on a canal bridge" },
   { file: "portrait-lifestyle/portrait-lifestyle-021.jpg", c: "portrait-lifestyle", selected: false, alt: "Photographer taking a picture in front of a graffiti wall" },
-  { file: "fashion-brand/fashion-brand-005.jpg", c: "fashion-brand", selected: true, alt: "Man in a black leather jacket outside a luxury boutique beside a black sports car" },
-  { file: "fashion-brand/fashion-brand-006.jpg", c: "fashion-brand", selected: true, alt: "Woman in a red cap laughing against a painted shop shutter" },
+  { file: "fashion-brand/fashion-brand-005.jpg", c: "fashion-brand", selected: false, alt: "Man in a black leather jacket outside a luxury boutique beside a black sports car" },
+  { file: "fashion-brand/fashion-brand-006.jpg", c: "fashion-brand", selected: 6, alt: "Woman in a red cap laughing against a painted shop shutter" },
   { file: "fashion-brand/fashion-brand-007.jpg", c: "fashion-brand", selected: false, alt: "Man in a leather jacket and jeans, arms crossed, by a bronze lion in Trafalgar Square" },
   { file: "fashion-brand/fashion-brand-008.jpg", c: "fashion-brand", selected: false, alt: "Black-and-white portrait of a man in a blazer on the Thames at night" },
   { file: "fashion-brand/fashion-brand-009.jpg", c: "fashion-brand", selected: false, alt: "Woman in a red cap sitting cross-legged in front of a colourful mural" },
@@ -342,11 +350,11 @@ const PHOTOS = [
   { file: "fashion-brand/fashion-brand-011.jpg", c: "fashion-brand", selected: false, alt: "Black-and-white figure on steps with Big Ben behind" },
   { file: "fashion-brand/fashion-brand-012.jpg", c: "fashion-brand", selected: false, alt: "Woman in a red cap and grey knit, hands to her face, against a graffiti wall" },
   { file: "fashion-brand/fashion-brand-013.jpg", c: "fashion-brand", selected: false, alt: "Woman in a red cap by a sun mural as a car streaks past in motion blur" },
-  { file: "architecture/architecture-001.jpg", c: "architecture", selected: true, alt: "Sagrada Família spires against a clear blue sky" },
+  { file: "architecture/architecture-001.jpg", c: "architecture", selected: 5, alt: "Sagrada Família spires against a clear blue sky" },
   { file: "architecture/architecture-002.jpg", c: "architecture", selected: false, alt: "The Louvre courtyard and glass pyramid" },
   { file: "architecture/architecture-003.jpg", c: "architecture", selected: false, alt: "Sacré-Cœur facade with lamp posts and garden" },
-  { file: "architecture/architecture-004.jpg", c: "architecture", selected: false, alt: "Visitors in a gilded Louvre gallery with a painted ceiling" },
-  { file: "architecture/architecture-005.jpg", c: "architecture", selected: false, alt: "Gondolier passing under the Rialto Bridge" },
+  { file: "architecture/architecture-004.jpg", c: "architecture", selected: 9, alt: "Visitors in a gilded Louvre gallery with a painted ceiling" },
+  { file: "architecture/architecture-005.jpg", c: "architecture", selected: 7, alt: "Gondolier passing under the Rialto Bridge" },
   { file: "architecture/architecture-006.jpg", c: "architecture", selected: false, alt: "Eiffel Tower from below on a bright day" },
   { file: "architecture/architecture-007.jpg", c: "architecture", selected: false, alt: "Narrow Venice canal lined with old houses and moored boats" },
   { file: "architecture/architecture-008.jpg", c: "architecture", selected: false, alt: "Crowds on the steps beneath the white domes of Sacré-Cœur" },
@@ -355,7 +363,7 @@ const PHOTOS = [
   { file: "architecture/architecture-011.jpg", c: "architecture", selected: false, alt: "Paris rooftops stretching to the Eiffel Tower in haze" },
   { file: "architecture/architecture-012.jpg", c: "architecture", selected: false, alt: "Arc de Triomphe lit up at night from above" },
   { file: "landscape-travel/landscape-travel-001.jpg", c: "landscape-travel", selected: false, alt: "Flag and crowd silhouetted at sunset on the Venice waterfront" },
-  { file: "landscape-travel/landscape-travel-002.jpg", c: "landscape-travel", selected: true, alt: "Bison grazing in a golden meadow beneath a snow-capped peak" },
+  { file: "landscape-travel/landscape-travel-002.jpg", c: "landscape-travel", selected: 2, alt: "Bison grazing in a golden meadow beneath a snow-capped peak" },
   { file: "landscape-travel/landscape-travel-003.jpg", c: "landscape-travel", selected: false, alt: "Sunset over the Venice lagoon with a boat crossing" },
   { file: "landscape-travel/landscape-travel-004.jpg", c: "landscape-travel", selected: false, alt: "Green mountain ridges under bright clouds" },
   { file: "landscape-travel/landscape-travel-005.jpg", c: "landscape-travel", selected: false, alt: "Monaco harbour with yachts below the palace" },
@@ -364,8 +372,8 @@ const PHOTOS = [
   { file: "landscape-travel/landscape-travel-008.jpg", c: "landscape-travel", selected: false, alt: "Silhouettes on the shore at dusk, Venice skyline across the water" },
   { file: "landscape-travel/landscape-travel-009.jpg", c: "landscape-travel", selected: false, alt: "Autumn avenue of plane trees in a London park" },
   { file: "landscape-travel/landscape-travel-010.jpg", c: "landscape-travel", selected: false, alt: "Lone figure on a breakwater at night, harbour lights beyond" },
-  { file: "street-night/street-night-001.jpg", c: "street-night", selected: true, alt: "Neon signs and traffic on a busy honky-tonk street at night" },
-  { file: "street-night/street-night-002.jpg", c: "street-night", selected: true, alt: "Pigeons scattering around a figure on a sunlit canal bridge" },
+  { file: "street-night/street-night-001.jpg", c: "street-night", selected: 3, alt: "Neon signs and traffic on a busy honky-tonk street at night" },
+  { file: "street-night/street-night-002.jpg", c: "street-night", selected: 8, alt: "Pigeons scattering around a figure on a sunlit canal bridge" },
   { file: "street-night/street-night-003.jpg", c: "street-night", selected: false, alt: "Bars and neon signs on a downtown street at night" },
   { file: "street-night/street-night-004.jpg", c: "street-night", selected: false, alt: "Glowing neon signs and a street lamp at night" },
   { file: "street-night/street-night-005.jpg", c: "street-night", selected: false, alt: "Man outside a lantern-lit pub at night" },
@@ -376,7 +384,7 @@ const PHOTOS = [
   { file: "street-night/street-night-010.jpg", c: "street-night", selected: false, alt: "Hand reaching toward a graffiti skull mural" },
   { file: "street-night/street-night-011.jpg", c: "street-night", selected: false, alt: "Shadow of hands making a heart over a printed page" },
   { file: "street-night/street-night-012.jpg", c: "street-night", selected: false, alt: "Mosaic sculpture dusted with snow" },
-  { file: "events-motorsport/events-motorsport-001.jpg", c: "events-motorsport", selected: true, alt: "Champagne spray and flags over a Formula 1 podium" },
+  { file: "events-motorsport/events-motorsport-001.jpg", c: "events-motorsport", selected: 1, alt: "Champagne spray and flags over a Formula 1 podium" },
   { file: "events-motorsport/events-motorsport-002.jpg", c: "events-motorsport", selected: false, alt: "Ferrari Formula 1 car passing the grandstand at Monza" },
   { file: "events-motorsport/events-motorsport-003.jpg", c: "events-motorsport", selected: false, alt: "Vintage red Ferrari in front of a grand villa" },
   { file: "events-motorsport/events-motorsport-004.jpg", c: "events-motorsport", selected: false, alt: "Crowds and fairground rides at Oktoberfest" },
@@ -389,7 +397,7 @@ const PHOTOS = [
   const tabsEl = $("tabs"), grid = $("grid"), intro = $("panel-intro");
   let current = [], idx = 0;
 
-  function photosFor(id){ return id === "selected" ? PHOTOS.filter(p => p.selected) : PHOTOS.filter(p => p.c === id); }
+  function photosFor(id){ return id === "selected" ? PHOTOS.filter(p => p.selected).sort((a, b) => a.selected - b.selected) : PHOTOS.filter(p => p.c === id); }
 
   function render(id){
     const col = COLLECTIONS.find(c => c.id === id) || COLLECTIONS[0];
@@ -443,7 +451,7 @@ const PHOTOS = [
   });
 
   /* Contact */
-  const mailto = "mailto:" + CONTACT.email + "?subject=" + encodeURIComponent("Shoot inquiry — Stella Serene");
+  const mailto = "mailto:" + CONTACT.email + "?subject=" + encodeURIComponent("Shoot inquiry — Stella Serene / Harry Crisp");
   ["mail-link","foot-mail"].forEach(id => { $(id).href = mailto; $(id).textContent = CONTACT.email; });
   $("btn-mail").href = mailto;
   if (CONTACT.whatsapp) $("btn-wa").href = "https://wa.me/" + CONTACT.whatsapp; else $("btn-wa").hidden = true;
