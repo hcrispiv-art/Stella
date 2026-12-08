@@ -75,11 +75,14 @@ When Harry pastes one: reorder the `PHOTOS` lines so each collection appears in 
 
 Hero (studio name + "Photography by Harry Crisp") → Work (Fashion & Brand tab open first) → About Harry → Services → Process → Book a shoot.
 
+## About
+
+Bio (Harry's words, 8 Dec): "Hello, my name is Harry Crisp, a photographer based out of Nashville Tennessee. My passion is capturing life in motion, honest moments seen in natural light. Through photography I love to try and tell the stories of people and places." Based: Nashville, Tennessee. The hero no longer has the list of service categories or the *serena* definition line (removed at Harry's request).
+
 ## Contact
 
 Booking email `hcrispiv@gmail.com`, WhatsApp +39 352 267 0018 (`CONTACT` near the top of the script in `index.html`; `whatsapp` is digits only).
 
 ## Placeholders still to fill
 
-- About bio: `[BIO …]` paragraph, and `[CITY]` under Based.
 - Service prices: `[YOUR PRICE]`.
