@@ -77,12 +77,12 @@ Hero (studio name + "Photography by Harry Crisp") → Work (Fashion & Brand tab 
 
 ## About
 
-Bio (Harry's words, 8 Dec): "Hello, my name is Harry Crisp, a photographer based out of Nashville Tennessee. My passion is capturing life in motion, honest moments seen in natural light. Through photography I love to try and tell the stories of people and places." Based: Nashville, Tennessee. The hero no longer has the list of service categories or the *serena* definition line (removed at Harry's request).
+Bio (Harry's words, 8 Dec): "Hello, my name is Harry Crisp, a photographer based out of Nashville Tennessee. My passion is capturing life in motion, honest moments seen in natural light. Through photography I love to try and tell the stories of people and places. When I am not behind the camera I serve as a U.S. Marine." (Marine line added 11 Dec; keep it to that one plain line: no rank, unit, base, uniform photos or military emblems.) Based: Nashville, Tennessee. The hero no longer has the list of service categories or the *serena* definition line (removed at Harry's request).
 
 ## Contact
 
 Booking email `hcrispiv@gmail.com`, WhatsApp +39 352 267 0018 (`CONTACT` near the top of the script in `index.html`; `whatsapp` is digits only).
 
-## Placeholders still to fill
+## Prices
 
-- Service prices: `[YOUR PRICE]`.
+All four services show "From $150 per shoot" (Harry, 11 Dec).
