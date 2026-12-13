@@ -113,6 +113,18 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdro
 .btn{font-family:var(--display);font-size:12px;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;padding:17px 26px;border:1px solid var(--ink);background:var(--white);color:var(--ink);cursor:pointer;min-height:48px}
 .btn--solid{background:var(--ink);color:var(--white)}
 .btn:hover{border-color:var(--gold);color:var(--gold-text);background:var(--white)}
+.inq{max-width:640px;margin:40px auto 0;text-align:left;display:grid;gap:18px}
+.inq .row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:640px){.inq .row{grid-template-columns:1fr}}
+.inq label{display:grid;gap:8px;font-family:var(--display);font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-text)}
+.inq label span{text-transform:none;letter-spacing:0;font-family:var(--body);font-style:italic;font-size:15px;color:var(--muted)}
+.inq input,.inq select,.inq textarea{font:inherit;font-family:var(--body);font-size:19px;letter-spacing:0;text-transform:none;color:var(--ink);background:var(--white);border:1px solid var(--rule);border-radius:0;padding:12px 14px;min-height:48px;width:100%;box-sizing:border-box}
+.inq textarea{resize:vertical}
+.inq input:focus,.inq select:focus,.inq textarea:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+.inq .btn{justify-self:center;margin-top:6px}
+.inq .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.contact .inq-status{margin:0;text-align:center;font-style:italic;color:var(--ink);min-height:1.5em}
+.contact .or{margin-top:46px;font-family:var(--display);font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-text)}
 .contact .mail{display:block;margin-top:22px;font-size:22px;font-style:italic}
 footer{border-top:1px solid var(--rule);padding:30px 0;font-size:15px;color:var(--muted)}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
@@ -260,6 +272,30 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <p class="eyebrow">Inquire</p>
       <h2>Book a shoot <em>with Harry</em></h2>
       <p>Tell me what you're shooting, when, and where the photos will be used. I reply within a day.</p>
+      <form class="inq" id="inq" name="inquiry" method="POST" data-netlify="true" netlify-honeypot="company_website" action="/?sent=1#contact">
+        <input type="hidden" name="form-name" value="inquiry">
+        <p class="hp" aria-hidden="true"><label>Leave this empty <input name="company_website" tabindex="-1" autocomplete="off"></label></p>
+        <div class="row">
+          <label>Name<input name="name" required autocomplete="name"></label>
+          <label>Email<input name="email" type="email" required autocomplete="email"></label>
+        </div>
+        <div class="row">
+          <label>Type of shoot
+            <select name="service">
+              <option>Portrait &amp; Lifestyle</option>
+              <option>Fashion &amp; Brand</option>
+              <option>Architecture &amp; Travel</option>
+              <option>Events &amp; Motorsport</option>
+              <option>Something else</option>
+            </select>
+          </label>
+          <label>Date and place <span>(if known)</span><input name="when_where" placeholder="e.g. late March, Nashville"></label>
+        </div>
+        <label>Message<textarea name="message" rows="5" required placeholder="What you're shooting and where the photos will be used"></textarea></label>
+        <button class="btn btn--solid" type="submit">Send message</button>
+        <p class="inq-status" id="inq-status" role="status" aria-live="polite"></p>
+      </form>
+      <p class="or">Or reach me directly</p>
       <a class="mail" id="mail-link" href="#"></a>
       <div class="btns">
         <a class="btn btn--solid" id="btn-mail" href="#">Email me</a>
@@ -440,6 +476,22 @@ const PHOTOS = [
   });
 
   /* Contact */
+  // Inquiry form: Netlify Forms, sent in the background so visitors stay on the page.
+  const inq = $("inq"), inqStatus = $("inq-status");
+  if (location.search.includes("sent=1")) inqStatus.textContent = "Thank you, your message is on its way. I'll reply within a day.";
+  inq.addEventListener("submit", async e => {
+    e.preventDefault();
+    const btn = inq.querySelector("button[type=submit]");
+    btn.disabled = true; inqStatus.textContent = "Sending…";
+    try {
+      const r = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(new FormData(inq)).toString() });
+      if (!r.ok) throw new Error(r.status);
+      inq.reset(); inqStatus.textContent = "Thank you, your message is on its way. I'll reply within a day.";
+    } catch (err) {
+      inqStatus.textContent = "Sorry, that didn't send. Please email " + CONTACT.email + " instead.";
+    }
+    btn.disabled = false;
+  });
   const mailto = "mailto:" + CONTACT.email + "?subject=" + encodeURIComponent("Shoot inquiry — Stella Serene / Harry Crisp");
   ["mail-link","foot-mail"].forEach(id => { $(id).href = mailto; $(id).textContent = CONTACT.email; });
   $("btn-mail").href = mailto;
