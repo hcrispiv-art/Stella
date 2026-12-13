@@ -86,3 +86,11 @@ Booking email `hcrispiv@gmail.com`, WhatsApp +39 352 267 0018 (`CONTACT` near th
 ## Prices
 
 All four services show "From $150 per shoot" (Harry, 11 Dec).
+
+## Inquiry form
+
+The "Book a shoot" section has an inquiry form (`#inq`, Netlify Forms, form name `inquiry`, honeypot `company_website`; fields name, email, service, when_where, message). It submits in the background and shows a thank-you line. Submissions are collected by Netlify; form detection and the email notification to hcrispiv@gmail.com are set in the Netlify dashboard (Harry signs in). The Email / WhatsApp / Copy email buttons stay below it.
+
+## Email outreach
+
+Templates live in the "Stella Serene — Email outreach templates" doc (https://claude.ai/artifact/HjxrxUhqRchehjL3d1v8gy): 1 brand/business, 2 individual, 3 reply to website inquiry, 4 follow-up (same thread, once), 5 thank-you + gallery. Send from Harry's Gmail (hcrispiv@gmail.com, connected) **only when Harry names the person and says "send" or "draft"**: one recipient per email, a real personal line (ask if he gave none), under 150 words, no attachments on a first email, never email anyone who declined. No military details in outreach. Report what was sent and to whom.
