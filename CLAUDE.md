@@ -94,3 +94,10 @@ The "Book a shoot" section has an inquiry form (`#inq`, Netlify Forms, form name
 ## Email outreach
 
 Templates live in the "Stella Serene — Email outreach templates" doc (https://claude.ai/artifact/HjxrxUhqRchehjL3d1v8gy): 1 brand/business, 2 individual, 3 reply to website inquiry, 4 follow-up (same thread, once), 5 thank-you + gallery. Send from Harry's Gmail (hcrispiv@gmail.com, connected) **only when Harry names the person and says "send" or "draft"**: one recipient per email, a real personal line (ask if he gave none), under 150 words, no attachments on a first email, never email anyone who declined. No military details in outreach. Report what was sent and to whom.
+
+## Pierre (photo editor) and his learning
+
+Pierre is Harry's photo-editing skill (Cinematic European Romanticism; pixel edits only). His memory of Harry's choices lives in `pierre/` (blocked from the website by `_redirects`, as is this file):
+- When editing, run Pierre with `--prefs pierre/preferences.json` and `--log pierre/logs/<date>-<pass>.jsonl`, then commit the log.
+- When Harry pastes a `PIERRE PASS DECISIONS` block, save it to a text file and run `--record <file> --log <that pass's log> --prefs pierre/preferences.json`, commit, then apply the approved edits.
+- **Pending (14 Dec 2026):** second pass over all 48 site photos, reviewed on the "Pierre's second pass" page (https://claude.ai/artifact/XY2b19i1kbGAKgB3cSe8kn); log `pierre/logs/2026-12-14-second-pass.jsonl`. 37 edits proposed, 11 reference photos left as they are. Nothing on the site changes until Harry's decisions arrive; approved edits replace the web copies under the same file names (order and Selected work unchanged).

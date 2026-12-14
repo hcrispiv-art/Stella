@@ -1,0 +1,3 @@
+# Private files in the repo that must not be served on stellaserene.com
+/CLAUDE.md      /404  404!
+/pierre/*       /404  404!
